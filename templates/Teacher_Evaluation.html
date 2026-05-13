@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty's Evaluation Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-200 min-h-screen flex items-center justify-center p-4 py-12">
+    <div class="card bg-base-100 w-full max-w-4xl shadow-2xl border border-base-200">
+        <div class="card-body p-6 md:p-10">
+            <h2 class="card-title text-3xl font-extrabold text-gray-800 border-b-2 pb-4">Detailed Faculty Report</h2>
+            
+            <form class="flex flex-col gap-6 mt-4" action="/teacher_evaluation" method="POST">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-base-200 p-4 rounded-lg">
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-bold">Evaluating Batch</span></label>
+                        <select name="batch_name" class="select select-bordered" required>
+                            <option value="" disabled selected>Select Batch</option>
+                            <option value="Batch 31A">Batch 31A</option>
+                            <option value="Batch 31B">Batch 31B</option>
+                            <option value="Batch 32A">Batch 32A</option>
+                            <option value="Batch 32B">Batch 32B</option>
+                        </select>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-bold">Course Taught</span></label>
+                        <select name="course_name" class="select select-bordered" required>
+                            <option value="" disabled selected>Select Course</option>
+                            <option value="Software Engineering">Software Engineering</option>
+                            <option value="DBMS">Database Management System</option>
+                            <option value="Computer Networks">Computer Networks</option>
+                            <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            <option value="Peripheral Lab">Peripheral Lab</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="divider text-xs font-bold opacity-60">BATCH METRICS (1=Poor, 5=Excellent)</div>
+                <div class="space-y-4 grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                    
+                    <div class="flex flex-col border-b pb-2">
+                        <span class="font-medium text-sm mb-2">1. Overall Attendance & Punctuality:</span>
+                        <div class="rating rating-sm">
+                            <input type="radio" name="batch-rat-1" value="1" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-1" value="2" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-1" value="3" class="mask mask-star-2 bg-orange-400" checked/>
+                            <input type="radio" name="batch-rat-1" value="4" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-1" value="5" class="mask mask-star-2 bg-orange-400"/>
+                        </div>
+                    </div>
+                    <div class="flex flex-col border-b pb-2">
+                        <span class="font-medium text-sm mb-2">2. Class Participation & Interaction:</span>
+                        <div class="rating rating-sm">
+                            <input type="radio" name="batch-rat-2" value="1" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-2" value="2" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-2" value="3" class="mask mask-star-2 bg-orange-400" checked/>
+                            <input type="radio" name="batch-rat-2" value="4" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-2" value="5" class="mask mask-star-2 bg-orange-400"/>
+                        </div>
+                    </div>
+                    <div class="flex flex-col border-b pb-2">
+                        <span class="font-medium text-sm mb-2">3. Capability to grasp technical concepts:</span>
+                        <div class="rating rating-sm">
+                            <input type="radio" name="batch-rat-3" value="1" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-3" value="2" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-3" value="3" class="mask mask-star-2 bg-orange-400" checked/>
+                            <input type="radio" name="batch-rat-3" value="4" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-3" value="5" class="mask mask-star-2 bg-orange-400"/>
+                        </div>
+                    </div>
+                    <div class="flex flex-col border-b pb-2">
+                        <span class="font-medium text-sm mb-2">4. Assignment/Lab Report Submission Rate:</span>
+                        <div class="rating rating-sm">
+                            <input type="radio" name="batch-rat-4" value="1" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-4" value="2" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-4" value="3" class="mask mask-star-2 bg-orange-400" checked/>
+                            <input type="radio" name="batch-rat-4" value="4" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-4" value="5" class="mask mask-star-2 bg-orange-400"/>
+                        </div>
+                    </div>
+                    <div class="flex flex-col border-b pb-2">
+                        <span class="font-medium text-sm mb-2">5. Overall Discipline & Behavior:</span>
+                        <div class="rating rating-sm">
+                            <input type="radio" name="batch-rat-5" value="1" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-5" value="2" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-5" value="3" class="mask mask-star-2 bg-orange-400" checked/>
+                            <input type="radio" name="batch-rat-5" value="4" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-5" value="5" class="mask mask-star-2 bg-orange-400"/>
+                        </div>
+                    </div>
+                    <div class="flex flex-col border-b pb-2">
+                        <span class="font-medium text-sm mb-2">6. Prerequisite Knowledge Level:</span>
+                        <div class="rating rating-sm">
+                            <input type="radio" name="batch-rat-6" value="1" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-6" value="2" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-6" value="3" class="mask mask-star-2 bg-orange-400" checked/>
+                            <input type="radio" name="batch-rat-6" value="4" class="mask mask-star-2 bg-orange-400"/>
+                            <input type="radio" name="batch-rat-6" value="5" class="mask mask-star-2 bg-orange-400"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider text-xs font-bold opacity-60">ACADEMIC INFRASTRUCTURE</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Is the syllabus standard for this semester?</span></label>
+                        <select name="syllabus" class="select select-bordered"><option>Appropriate</option><option>Too Lengthy</option><option>Needs Updating</option></select>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Lab Equipment/Environment quality:</span></label>
+                        <select name="lab" class="select select-bordered"><option>Satisfactory</option><option>Inadequate</option><option>N/A</option></select>
+                    </div>
+                </div>
+
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-semibold">Identify specific challenges faced by/with this batch:</span></label>
+                    <textarea name="challenges" class="textarea textarea-bordered h-20" placeholder="Challenges faced..."></textarea>
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-semibold">Recommendations for the Department:</span></label>
+                    <textarea name="recommendations" class="textarea textarea-bordered h-20" placeholder="Curriculum/Facility Recommendations..."></textarea>
+                </div>
+
+                <div class="flex justify-end gap-4 mt-4 border-t pt-4">
+                    <a href="/teacher_dashboard" class="btn btn-ghost border border-gray-300">Cancel</a>
+                    <button type="submit" class="btn btn-neutral text-white px-8">Submit Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

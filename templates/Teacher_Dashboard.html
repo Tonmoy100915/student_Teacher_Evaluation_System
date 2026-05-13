@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-200 min-h-screen flex flex-col">
+
+    <div class="navbar bg-base-100 shadow-md px-6">
+        <div class="flex-1">
+            <a class="btn btn-ghost text-xl text-gray-700 font-bold">Faculty Portal</a>
+        </div>
+        <div class="flex-none gap-2">
+            <span class="font-semibold text-gray-600 mr-2">Respected {{ user_name }}</span>
+            <a href="/logout" class="btn btn-outline btn-sm btn-error">Logout</a>
+        </div>
+    </div>
+
+    <main class="flex-grow">
+        <div class="hero h-64 bg-neutral text-neutral-content">
+            <div class="hero-content text-center">
+                <div class="max-w-md">
+                    <h1 class="mb-5 text-4xl font-bold">Welcome, Faculty!</h1>
+                    <p class="mb-5">Proceed to the evaluation portal to submit your batch reports.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto p-6 mt-[-40px]">
+            <div class="flex flex-col lg:flex-row gap-6 justify-center">
+                <div class="card bg-base-100 w-full lg:w-96 shadow-xl border-t-4 border-gray-500 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="card-body items-center text-center">
+                        
+                        <div class="avatar mb-2">
+                            <div class="w-24 rounded-full ring ring-neutral ring-offset-base-100 ring-offset-2">
+                                {% if profile_pic %}
+                                    <img src="{{ url_for('static', filename='uploads/' + profile_pic) }}" alt="Profile" />
+                                {% else %}
+                                    <img src="https://ui-avatars.com/api/?name={{ user_name }}&background=random" alt="Default Avatar" />
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <h2 class="card-title text-2xl font-bold text-gray-800 mt-2">{{ user_name }}</h2>
+                        <div class="badge badge-neutral my-2">ID: {{ user_id }}</div>
+                        <a href="/teacher_evaluation" class="btn btn-neutral text-white mt-4 w-full">Start Evaluation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer footer-center p-4 bg-base-300 text-base-content mt-8">
+        <p>Copyright © 2026 - PCIU Evaluation System</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Evaluation Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-200 min-h-screen flex items-center justify-center p-4 py-12">
+    <div class="card bg-base-100 w-full max-w-4xl shadow-2xl">
+        <div class="card-body">
+            <h2 class="card-title text-2xl font-bold border-b pb-2 text-primary">Comprehensive Course & Teacher Evaluation</h2>
+            
+            <form class="flex flex-col gap-6 mt-2" action="/evaluation" method="POST">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-base-200 p-4 rounded-lg">
+                    <div class="form-control w-full">
+                        <label class="label"><span class="label-text font-bold">Subject</span></label>
+                        <select name="course_name" class="select select-bordered" required>
+                            <option value="" disabled selected>Select Subject</option>
+                            <option value="Software Engineering">Software Engineering</option>
+                            <option value="DBMS">Database Management System (DBMS)</option>
+                            <option value="Computer Networks">Computer Networks</option>
+                            <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            <option value="Microprocessor">Microprocessor & Interfacing</option>
+                            <option value="Operating Systems">Operating Systems</option>
+                            <option value="Data Structures">Data Structures & Algorithms</option>
+                        </select>
+                    </div>
+                    <div class="form-control w-full">
+                        <label class="label"><span class="label-text font-bold">Teacher Name</span></label>
+                        <select name="teacher_name" class="select select-bordered" required>
+                            <option value="" disabled selected>Select Teacher</option>
+                            <option value="Sumitro Das">Sumitro Das</option>
+                            <option value="Ratul Barua">Ratul Barua</option>
+                            <option value="Farjina Akther">Farjina Akther</option>
+                            <option value="Nusrat Jahan">Nusrat Jahan</option>
+                            <option value="Meherab Hossain">Meherab Hossain</option>
+                            <option value="Asif Akbar">Asif Akbar</option>
+                            <option value="Tania Sultana">Tania Sultana</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="divider text-xs font-bold opacity-60">PART A: TEACHING QUALITY & METHODOLOGY (1=Poor, 5=Excellent)</div>
+                <div class="space-y-4 grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                    
+                    <div class="flex flex-col justify-between border-b pb-2">
+                        <span class="font-semibold text-sm mb-2">1. Clarity of explaining complex concepts:</span>
+                        <div class="rating rating-sm"><input type="radio" name="rating-1" value="1" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-1" value="2" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-1" value="3" class="mask mask-star-2 bg-orange-400" checked/><input type="radio" name="rating-1" value="4" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-1" value="5" class="mask mask-star-2 bg-orange-400"/></div>
+                    </div>
+                    
+                    <div class="flex flex-col justify-between border-b pb-2">
+                        <span class="font-semibold text-sm mb-2">2. Punctuality and class duration management:</span>
+                        <div class="rating rating-sm"><input type="radio" name="rating-2" value="1" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-2" value="2" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-2" value="3" class="mask mask-star-2 bg-orange-400" checked/><input type="radio" name="rating-2" value="4" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-2" value="5" class="mask mask-star-2 bg-orange-400"/></div>
+                    </div>
+
+                    <div class="flex flex-col justify-between border-b pb-2">
+                        <span class="font-semibold text-sm mb-2">3. Student engagement & interactive teaching:</span>
+                        <div class="rating rating-sm"><input type="radio" name="rating-3" value="1" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-3" value="2" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-3" value="3" class="mask mask-star-2 bg-orange-400" checked/><input type="radio" name="rating-3" value="4" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-3" value="5" class="mask mask-star-2 bg-orange-400"/></div>
+                    </div>
+
+                    <div class="flex flex-col justify-between border-b pb-2">
+                        <span class="font-semibold text-sm mb-2">4. Communication and presentation skills:</span>
+                        <div class="rating rating-sm"><input type="radio" name="rating-4" value="1" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-4" value="2" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-4" value="3" class="mask mask-star-2 bg-orange-400" checked/><input type="radio" name="rating-4" value="4" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-4" value="5" class="mask mask-star-2 bg-orange-400"/></div>
+                    </div>
+
+                    <div class="flex flex-col justify-between border-b pb-2">
+                        <span class="font-semibold text-sm mb-2">5. Approachability for doubts outside class:</span>
+                        <div class="rating rating-sm"><input type="radio" name="rating-5" value="1" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-5" value="2" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-5" value="3" class="mask mask-star-2 bg-orange-400" checked/><input type="radio" name="rating-5" value="4" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-5" value="5" class="mask mask-star-2 bg-orange-400"/></div>
+                    </div>
+
+                    <div class="flex flex-col justify-between border-b pb-2">
+                        <span class="font-semibold text-sm mb-2">6. Fairness in grading and assignments:</span>
+                        <div class="rating rating-sm"><input type="radio" name="rating-6" value="1" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-6" value="2" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-6" value="3" class="mask mask-star-2 bg-orange-400" checked/><input type="radio" name="rating-6" value="4" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-6" value="5" class="mask mask-star-2 bg-orange-400"/></div>
+                    </div>
+
+                    <div class="flex flex-col justify-between border-b pb-2">
+                        <span class="font-semibold text-sm mb-2">7. Use of practical/real-world examples:</span>
+                        <div class="rating rating-sm"><input type="radio" name="rating-7" value="1" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-7" value="2" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-7" value="3" class="mask mask-star-2 bg-orange-400" checked/><input type="radio" name="rating-7" value="4" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-7" value="5" class="mask mask-star-2 bg-orange-400"/></div>
+                    </div>
+
+                    <div class="flex flex-col justify-between border-b pb-2">
+                        <span class="font-semibold text-sm mb-2">8. Timely completion of the syllabus:</span>
+                        <div class="rating rating-sm"><input type="radio" name="rating-8" value="1" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-8" value="2" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-8" value="3" class="mask mask-star-2 bg-orange-400" checked/><input type="radio" name="rating-8" value="4" class="mask mask-star-2 bg-orange-400"/><input type="radio" name="rating-8" value="5" class="mask mask-star-2 bg-orange-400"/></div>
+                    </div>
+                </div>
+
+                <div class="divider text-xs font-bold opacity-60">PART B: MATERIALS & INFRASTRUCTURE</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Quality of provided study materials/slides:</span></label>
+                        <select name="materials" class="select select-bordered"><option>Excellent</option><option>Good</option><option>Average</option><option>Poor</option></select>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Lab/Classroom environment condition:</span></label>
+                        <select name="lab_condition" class="select select-bordered"><option>Excellent</option><option>Adequate</option><option>Needs Improvement</option><option>N/A</option></select>
+                    </div>
+                </div>
+                
+                <div class="divider text-xs font-bold opacity-60">PART C: WRITTEN FEEDBACK</div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-semibold">What did you appreciate most about this course/teacher?</span></label>
+                    <textarea name="feedback" class="textarea textarea-bordered h-20" placeholder="Positive Feedback..."></textarea>
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-semibold">What areas need improvement?</span></label>
+                    <textarea name="improvement" class="textarea textarea-bordered h-20" placeholder="Suggestions for improvement..."></textarea>
+                </div>
+
+                <div class="card-actions justify-end mt-4 border-t pt-4">
+                    <a href="/student_dashboard" class="btn btn-ghost border border-gray-300">Cancel</a>
+                    <button type="submit" class="btn btn-success text-white px-8">Submit Final Evaluation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

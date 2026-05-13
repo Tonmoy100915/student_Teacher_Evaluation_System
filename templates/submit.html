@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .pop-in { animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes popIn { 0% { opacity: 0; transform: scale(0.5); } 100% { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body class="bg-base-200 min-h-screen flex items-center justify-center">
+
+    <div class="card bg-base-100 shadow-2xl pop-in w-96 text-center border-t-8 border-success">
+        <div class="card-body items-center">
+            
+            <div class="w-24 h-24 bg-success/20 rounded-full flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-success pop-in" style="animation-delay: 0.2s" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            
+            <h2 class="text-2xl font-bold text-base-content mt-2">Awesome!</h2>
+            <p class="text-base-content/70 mt-2">Your Evaluation has been submitted successfully to the database.</p>
+            
+            <p class="text-xs text-gray-400 mt-4 font-mono" id="countdown">Redirecting to dashboard in 3...</p>
+            
+            <div class="card-actions mt-4 w-full">
+                <a href="{{ redirect_url }}" class="btn btn-success btn-block text-white">Go Back Now</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth JS redirect functionality
+        let timeLeft = 3;
+        const countdownElem = document.getElementById('countdown');
+        
+        const timer = setInterval(() => {
+            timeLeft -= 1;
+            countdownElem.innerText = `Redirecting to dashboard in ${timeLeft}...`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                window.location.href = "{{ redirect_url }}"; // Python theke asha dynamic URL
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

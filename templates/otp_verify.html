@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Email</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in { animation: fadeIn 0.8s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-screen bg-base-200 flex items-center justify-center relative p-4">
+    
+    <div class="fixed inset-0 bg-base-300 blur-sm opacity-50"></div>
+    <div class="fixed inset-0 bg-gradient-to-tr from-primary/10 to-secondary/10"></div>
+
+    <div class="relative z-10 card w-full max-w-sm bg-base-100 shadow-2xl overflow-hidden fade-in border border-base-300">
+        <div class="card-body items-center text-center">
+            
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg>
+            </div>
+
+            <h2 class="card-title text-2xl font-bold">Verify your email</h2>
+            <p class="text-sm text-gray-500 mt-2">We've sent a 6-digit code to <br><span class="font-bold text-gray-700">{{ email }}</span></p>
+
+            <form class="flex flex-col gap-4 mt-6 w-full" action="/verify_otp" method="POST">
+                <div class="form-control">
+                    <input type="text" name="otp_code" class="input input-bordered text-center text-2xl tracking-[0.5em] font-bold" placeholder="••••••" maxlength="6" required autocomplete="off"/>
+                </div>
+
+                {% if error %}
+                <p class="text-error text-xs font-semibold">{{ error }}</p>
+                {% endif %}
+
+                <button type="submit" class="btn btn-primary text-white w-full mt-2 shadow-lg">Verify & Create Account</button>
+                <a href="/" class="btn btn-ghost btn-sm mt-2">Cancel</a>
+            </form>
+
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation Portal - Login & Sign Up</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in { animation: fadeIn 0.8s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+    <script>
+        function validateSignup(event) {
+            const password = document.getElementById('signup_password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            const errorText = document.getElementById('password_error');
+
+            if (password !== confirmPassword) {
+                event.preventDefault(); 
+                errorText.classList.remove('hidden'); 
+            } else {
+                errorText.classList.add('hidden'); 
+            }
+        }
+    </script>
+</head>
+
+<body class="min-h-screen bg-base-200 flex items-center justify-center relative p-4">
+    
+    <div class="fixed inset-0 bg-base-300 blur-sm opacity-50"></div>
+    <div class="fixed inset-0 bg-gradient-to-tr from-primary/10 to-secondary/10"></div>
+
+    <div class="relative z-10 card w-full max-w-md bg-base-100 shadow-2xl overflow-hidden fade-in border border-base-300 my-8">
+        <div class="pt-8 pb-4 text-center">
+            <h2 class="text-3xl font-bold text-base-content text-primary">Evaluation Portal</h2>
+            <p class="text-sm text-base-content/60 mt-2">Port City International University</p>
+        </div>
+
+        <div role="tablist" class="tabs tabs-bordered grid grid-cols-2 w-full">
+            
+            <input type="radio" name="auth_tabs" role="tab" class="tab h-12 font-bold text-lg uppercase" aria-label="Login" checked />
+            <div role="tabpanel" class="tab-content bg-base-100 p-6 rounded-none border-none">
+                <form class="flex flex-col gap-4" action="/" method="POST">
+                    <input type="hidden" name="action" value="login">
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Login As</span></label>
+                        <select name="role" class="select select-bordered w-full" required>
+                            <option value="student" selected>Student</option>
+                            <option value="teacher">Teacher</option>
+                        </select>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Email</span></label>
+                        <input type="email" name="email" class="input input-bordered" placeholder="user@pciu.edu.bd" required />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Password</span></label>
+                        <input type="password" name="password" class="input input-bordered" placeholder="••••••••" required />
+                    </div>
+                    <div class="form-control mt-6">
+                        <button type="submit" class="btn btn-primary text-white shadow-lg hover:scale-105 transition-transform">Login</button>
+                    </div>
+                </form>
+            </div>
+
+            <input type="radio" name="auth_tabs" role="tab" class="tab h-12 font-bold text-lg uppercase" aria-label="Sign Up" />
+            <div role="tabpanel" class="tab-content bg-base-100 p-6 rounded-none border-none">
+                <form class="flex flex-col gap-4" action="/" method="POST" enctype="multipart/form-data" onsubmit="validateSignup(event)">
+                    <input type="hidden" name="action" value="signup">
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Register As</span></label>
+                        <select name="signup_role" class="select select-bordered w-full" required>
+                            <option value="student" selected>Student</option>
+                            <option value="teacher">Teacher</option>
+                        </select>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Department</span></label>
+                        <select name="department" class="select select-bordered w-full" required>
+                            <option value="" disabled selected>Select Department</option>
+                            <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                            <option value="Electrical & Electronic Eng.">Electrical & Electronic Eng.</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Business Administration">Business Administration</option>
+                            <option value="English">English</option>
+                        </select>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Full Name</span></label>
+                        <input type="text" name="name" class="input input-bordered" placeholder="Full Name" required />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">ID / Initial</span></label>
+                        <input type="text" name="id" class="input input-bordered w-full" placeholder="ID (e.g. CSE-123)" required />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Email</span></label>
+                        <input type="email" name="email" class="input input-bordered w-full" placeholder="Enter Email" required />
+                    </div>
+                    
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Profile Picture (Optional)</span></label>
+                        <input type="file" name="profile_pic" accept="image/*" class="file-input file-input-bordered w-full" />
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="form-control">
+                            <label class="label"><span class="label-text">Password</span></label>
+                            <input type="password" name="password" id="signup_password" class="input input-bordered w-full" placeholder="Create Password" required />
+                        </div>
+                        <div class="form-control">
+                            <label class="label"><span class="label-text">Confirm Password</span></label>
+                            <input type="password" id="confirm_password" class="input input-bordered w-full" placeholder="Confirm Password" required />
+                        </div>
+                    </div>
+                    
+                    <p id="password_error" class="text-error text-sm text-center hidden mt-1 font-semibold">
+                        Passwords do not match! Please try again.
+                    </p>
+
+                    <div class="form-control mt-4">
+                        <button type="submit" class="btn btn-secondary text-white shadow-lg hover:scale-105 transition-transform">Create Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

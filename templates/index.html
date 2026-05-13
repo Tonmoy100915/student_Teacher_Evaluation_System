@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Evaluation System</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-200 min-h-screen flex flex-col">
+
+    <div class="navbar bg-base-100 shadow-md px-6">
+        <div class="flex-1">
+            <a class="btn btn-ghost text-xl text-primary font-bold">StudentEvaluation</a>
+        </div>
+        <div class="flex-none gap-2">
+            <span class="font-semibold text-gray-600 mr-2">Hello, {{ user_name }}!</span>
+            <a href="/logout" class="btn btn-error btn-sm text-white">Logout</a>
+        </div>
+    </div>
+
+    <main class="flex-grow">
+        <div class="hero h-64 bg-primary">
+            <div class="hero-content text-primary-content text-center">
+                <div class="max-w-md">
+                    <h1 class="mb-5 text-4xl font-bold">Student Portal</h1>
+                    <p class="mb-5">Complete your semester evaluations below.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto p-6 mt-[-50px]">
+            <div class="flex justify-center">
+                <div class="card bg-base-100 w-full lg:w-96 shadow-xl border-t-4 border-secondary hover:shadow-2xl transition-shadow">
+                    <div class="card-body items-center text-center">
+                        
+                        <div class="avatar mb-2">
+                            <div class="w-24 rounded-full ring ring-secondary ring-offset-base-100 ring-offset-2">
+                                {% if profile_pic %}
+                                    <img src="{{ url_for('static', filename='uploads/' + profile_pic) }}" alt="Profile" />
+                                {% else %}
+                                    <img src="https://ui-avatars.com/api/?name={{ user_name }}&background=random" alt="Default Avatar" />
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <h2 class="card-title text-2xl font-bold mt-2">{{ user_name }}</h2>
+                        <p class="text-sm text-gray-500 font-mono">ID: {{ user_id }}</p>
+                        <div class="badge badge-secondary my-2">{{ dept }}</div>
+                        <a href="/evaluation" class="btn btn-wide btn-primary mt-4 shadow-lg">Start Evaluation Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer footer-center p-6 bg-neutral text-neutral-content mt-8">
+        <p>Copyright © 2026 - Port City International University</p>
+    </footer>
+
+</body>
+</html>
